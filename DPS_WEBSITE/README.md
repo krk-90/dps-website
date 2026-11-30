@@ -19,6 +19,12 @@ For GoDaddy, choose a Linux Web Hosting/cPanel plan that allows custom file uplo
 
 The language toggle switches between Telugu and English and remembers the selection in the visitor's browser. To update gallery entries, edit `src/data/gallery.ts` and rebuild.
 
+## Tests and checks
+
+Run `npm test` to run the gallery unit tests, build the static site, and validate exported routes and rendered links. You can also run the suites separately with `npm run test:unit`, `npm run test:integration`, or `npm run test:security`. The integration and security commands build the site first.
+
+This project has no API route handlers or server-side endpoints, so there are no API endpoint tests; route integration tests cover the generated static pages instead.
+
 ## Local development
 
 ```bash
