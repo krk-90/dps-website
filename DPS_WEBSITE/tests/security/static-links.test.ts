@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { galleryItems } from "../../src/data/gallery";
@@ -16,7 +16,38 @@ async function readExportedPage(route: string) {
   return readFile(join(outputDirectory, routeDirectory, "index.html"), "utf8");
 }
 
+async function listFiles(directory: string): Promise<string[]> {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const nestedFiles = await Promise.all(
+    entries.map((entry) => {
+      const path = join(directory, entry.name);
+      return entry.isDirectory() ? listFiles(path) : [path];
+    }),
+  );
+  return nestedFiles.flat();
+}
+
 describe("static-link security", () => {
+  it("does not publish image provider URLs or Cloudinary credentials", async () => {
+    const files = await listFiles(outputDirectory);
+    const textFiles = files.filter((file) => /\.(?:html|js|css|txt|json|map)$/i.test(file));
+
+    for (const file of textFiles) {
+      const content = await readFile(file, "utf8");
+      expect(content).not.toMatch(/res\.cloudinary\.com|images\.unsplash\.com|cloudinary:\/\/|CLOUDINARY_URL|api_secret/i);
+    }
+  });
+
+  it("exports the gallery images as local assets", async () => {
+    for (const item of galleryItems) {
+      const imagePaths = [item.image, ...item.images.map((image) => image.src)];
+      for (const imagePath of imagePaths) {
+        const image = await readFile(join(outputDirectory, imagePath.slice(1)));
+        expect(image.byteLength).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("uses only safe protocols in rendered links", async () => {
     for (const route of exportedRoutes) {
       const html = await readExportedPage(route);

@@ -12,6 +12,16 @@ describe("gallery data", () => {
     }
   });
 
+  it("uses only local gallery asset paths", () => {
+    for (const item of galleryItems) {
+      expect(item.image).toMatch(/^\/gallery-generated\/[a-z0-9-]+\.(?:jpg|avif)$/);
+
+      for (const image of item.images) {
+        expect(image.src).toMatch(/^\/gallery-generated\/[a-z0-9-]+\.(?:jpg|avif)$/);
+      }
+    }
+  });
+
   it("provides bilingual copy and accessible image descriptions", () => {
     for (const item of galleryItems) {
       expect(item.image.trim()).not.toBe("");

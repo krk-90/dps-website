@@ -11,7 +11,7 @@ export type GalleryItem = {
 export const galleryItems: GalleryItem[] = [
   {
     slug: "a-moment-of-stillness",
-    image: "https://res.cloudinary.com/sxng0qtu/image/upload/f_auto/q_auto/images.jpg",
+    image: "/gallery-generated/a-moment-of-stillness.jpg",
 
     alt: "A peaceful meditation space",
     title: { en: "A moment of stillness", te: "నిశ్శబ్దమైన క్షణం" },
@@ -22,14 +22,14 @@ export const galleryItems: GalleryItem[] = [
     category: { en: "Meditation", te: "ధ్యానం" },
     images: [
       {
-        src: "https://res.cloudinary.com/sxng0qtu/image/upload/f_auto/q_auto/pastel-coloured-sunset-landscape-with-female-yoga-pose_1048-21380.avif",
+        src: "/gallery-generated/a-moment-of-stillness-1.avif",
         alt: "Meditation and reflection",
       },
     ],
   },
   {
     slug: "making-space-to-reflect",
-    image: "https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=1400&q=85",
+    image: "/gallery-generated/making-space-to-reflect.jpg",
     alt: "Meditation and reflection",
     title: { en: "Making space to reflect", te: "ఆత్మపరిశీలనకు సమయం" },
     description: {
@@ -41,7 +41,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     slug: "growing-together",
-    image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1400&q=85",
+    image: "/gallery-generated/growing-together.jpg",
     alt: "People connecting at a community gathering",
     title: { en: "Growing together", te: "కలిసి ఎదుగుదాం" },
     description: {
@@ -53,7 +53,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     slug: "shared-moments",
-    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85",
+    image: "/gallery-generated/shared-moments.jpg",
     alt: "Friends spending time together outdoors",
     title: { en: "Shared moments", te: "పంచుకున్న జ్ఞాపకాలు" },
     description: {
@@ -65,7 +65,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     slug: "finding-calm-in-practice",
-    image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=85",
+    image: "/gallery-generated/finding-calm-in-practice.jpg",
     alt: "A person practising meditation",
     title: { en: "Finding calm in practice", te: "సాధనలో ప్రశాంతత" },
     description: {
@@ -77,7 +77,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     slug: "learning-from-one-another",
-    image: "https://images.unsplash.com/photo-1531988042231-d39a9cc12a9a?auto=format&fit=crop&w=1400&q=85",
+    image: "/gallery-generated/learning-from-one-another.jpg",
     alt: "A community sharing time together",
     title: { en: "Learning from one another", te: "ఒకరి నుంచి మరొకరు నేర్చుకుంటూ" },
     description: {

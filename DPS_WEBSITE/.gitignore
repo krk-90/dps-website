@@ -19,6 +19,7 @@
 
 # production
 /build
+/public/gallery-generated/
 
 # misc
 .DS_Store
