@@ -22,6 +22,18 @@ describe("gallery data", () => {
     }
   });
 
+  it("uses the requested images and name for the stillness gallery entry", () => {
+    const item = galleryItems.find((galleryItem) => galleryItem.slug === "a-moment-of-stillness");
+
+    expect(item).toBeDefined();
+    expect(item?.title.te).toBe("కటిన చివర దాన");
+    expect(item?.image).toBe("/gallery-generated/a-moment-of-stillness.jpg");
+    expect(item?.images.map((image) => image.src)).toEqual([
+      "/gallery-generated/a-moment-of-stillness-1.jpg",
+      "/gallery-generated/a-moment-of-stillness-2.jpg",
+    ]);
+  });
+
   it("provides bilingual copy and accessible image descriptions", () => {
     for (const item of galleryItems) {
       expect(item.image.trim()).not.toBe("");

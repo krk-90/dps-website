@@ -1,16 +1,19 @@
 import nextEnv from "@next/env";
+import cloudinaryPackage from "cloudinary";
 import { mkdtemp, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const { loadEnvConfig } = nextEnv;
+const { v2: cloudinary } = cloudinaryPackage;
 const projectDirectory = process.cwd();
 const publicDirectory = join(projectDirectory, "public");
 const outputDirectory = join(publicDirectory, "gallery-generated");
 const assets = [
   { file: "home-hero.jpg", url: "https://images.unsplash.com/photo-1600618528240-fb9fc964b853?auto=format&fit=crop&w=2200&q=90" },
   { file: "membership-hero.jpg", url: "https://images.unsplash.com/photo-1520857014576-2c4f4c972b57?auto=format&fit=crop&w=2000&q=85" },
-  { file: "a-moment-of-stillness.jpg", publicId: "images" },
-  { file: "a-moment-of-stillness-1.avif", publicId: "pastel-coloured-sunset-landscape-with-female-yoga-pose_1048-21380" },
+  { file: "a-moment-of-stillness.jpg", publicId: "WhatsApp_Image_2026-12-01_at_10.45.29", version: 1796138796 },
+  { file: "a-moment-of-stillness-1.jpg", publicId: "WhatsApp_Image_2026-12-01_at_10.45.48", version: 1796138795 },
+  { file: "a-moment-of-stillness-2.jpg", publicId: "WhatsApp_Image_2026-12-01_at_10.45.48_1", version: 1796138795 },
   { file: "making-space-to-reflect.jpg", url: "https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=1400&q=85" },
   { file: "growing-together.jpg", url: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1400&q=85" },
   { file: "shared-moments.jpg", url: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85" },
@@ -31,57 +34,25 @@ function readCloudinaryConfig(value) {
     throw new Error("CLOUDINARY_URL is invalid. Expected cloudinary://<api_key>:<api_secret>@<cloud_name>.");
   }
 
-  if (url.protocol !== "cloudinary:" || !url.hostname || !url.username || !url.password) {
+  if (url.protocol !== "cloudinary:" || !url.hostname) {
     throw new Error("CLOUDINARY_URL is invalid. Expected cloudinary://<api_key>:<api_secret>@<cloud_name>.");
   }
 
-  let apiKey;
-  let apiSecret;
-  try {
-    apiKey = decodeURIComponent(url.username);
-    apiSecret = decodeURIComponent(url.password);
-  } catch {
-    throw new Error("CLOUDINARY_URL contains invalid encoded credentials.");
-  }
-
-  return { cloudName: url.hostname, apiKey, apiSecret };
+  return { cloudName: url.hostname };
 }
 
-async function getCloudinaryImageUrl(config, publicId) {
-  const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(config.cloudName)}/resources/image/upload/${encodeURIComponent(publicId)}`;
-  let response;
-  try {
-    response = await fetch(endpoint, {
-      redirect: "error",
-      headers: {
-        Authorization: `Basic ${Buffer.from(`${config.apiKey}:${config.apiSecret}`).toString("base64")}`,
-      },
-      signal: AbortSignal.timeout(30_000),
-    });
-  } catch {
-    throw new Error(`Could not reach Cloudinary while looking up gallery image "${publicId}".`);
-  }
-
-  if (!response.ok) {
-    throw new Error(`Cloudinary image lookup failed with HTTP ${response.status} for "${publicId}". Check the credentials and asset ID.`);
-  }
-
-  let resource;
-  try {
-    resource = await response.json();
-  } catch {
-    throw new Error(`Cloudinary returned an invalid response for gallery image "${publicId}".`);
-  }
-
-  if (!resource || typeof resource !== "object" ||
-      resource.public_id !== publicId || typeof resource.secure_url !== "string") {
-    throw new Error(`Cloudinary did not return the expected image "${publicId}".`);
-  }
-
-  const imageUrl = new URL(resource.secure_url);
+function getCloudinaryImageUrl(config, asset) {
+  const imageUrl = new URL(cloudinary.url(asset.publicId, {
+    resource_type: "image",
+    type: "upload",
+    format: asset.file.split(".").pop(),
+    version: String(asset.version),
+    secure: true,
+    urlAnalytics: false,
+  }));
   if (imageUrl.protocol !== "https:" || imageUrl.hostname !== "res.cloudinary.com" ||
       !imageUrl.pathname.startsWith(`/${config.cloudName}/image/upload/`)) {
-    throw new Error(`Cloudinary returned an unexpected URL for gallery image "${publicId}".`);
+    throw new Error(`Cloudinary generated an unexpected URL for gallery image "${asset.publicId}".`);
   }
 
   return imageUrl;
@@ -115,13 +86,17 @@ async function downloadImage(url, file) {
 async function syncGalleryAssets() {
   loadEnvConfig(projectDirectory);
   const config = readCloudinaryConfig(process.env.CLOUDINARY_URL);
+  cloudinary.config({
+    cloud_name: config.cloudName,
+    secure: true,
+  });
   const temporaryDirectory = await mkdtemp(join(publicDirectory, ".gallery-generated-"));
 
   try {
     for (const asset of assets) {
       let imageUrl;
       if (asset.publicId) {
-        imageUrl = await getCloudinaryImageUrl(config, asset.publicId);
+        imageUrl = getCloudinaryImageUrl(config, asset);
       } else {
         imageUrl = new URL(asset.url);
         if (imageUrl.protocol !== "https:" || imageUrl.hostname !== "images.unsplash.com") {

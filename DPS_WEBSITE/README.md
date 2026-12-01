@@ -7,7 +7,7 @@ For GoDaddy, choose a Linux Web Hosting/cPanel plan that allows custom file uplo
 ## Build for GoDaddy static hosting
 
 1. Install Node.js 20.9 or newer on the build computer.
-2. Set `CLOUDINARY_URL` in a local `.env.local` file (or as a CI build secret), using the format `cloudinary://<api_key>:<api_secret>@<cloud_name>`. Replace the placeholders with your Cloudinary account values; do not add the real value to source files, commit it, or use a `NEXT_PUBLIC_` prefix. `.env*` files are ignored by Git.
+2. Set `CLOUDINARY_URL` in a local `.env.local` file (or as a CI build secret), using the format `cloudinary://<api_key>:<api_secret>@<cloud_name>`. The image assets must be publicly accessible in Cloudinary. Do not add the real value to source files, commit it, or use a `NEXT_PUBLIC_` prefix. `.env*` files are ignored by Git.
 3. From this directory, run:
 
    ```bash
@@ -15,7 +15,7 @@ For GoDaddy, choose a Linux Web Hosting/cPanel plan that allows custom file uplo
    npm run build
    ```
 
-   The build downloads gallery images into `public/gallery-generated` and includes them in `out`. Cloudinary credentials are used only during the build and are not included in the exported site. The images themselves remain public and downloadable.
+   The build uses the cloud name from `CLOUDINARY_URL` to download public gallery images into `public/gallery-generated` for inclusion in `out`. The Cloudinary URL is not included in the exported site. The downloaded images are available to visitors through the site.
 4. Upload the **contents** of `out` to the website's document root in GoDaddy cPanel (usually `public_html`). Do not upload the source folder or `.next`.
 5. Enable HTTPS for the domain in GoDaddy.
 

@@ -12,18 +12,21 @@ export const galleryItems: GalleryItem[] = [
   {
     slug: "a-moment-of-stillness",
     image: "/gallery-generated/a-moment-of-stillness.jpg",
-
-    alt: "A peaceful meditation space",
-    title: { en: "A moment of stillness", te: "నిశ్శబ్దమైన క్షణం" },
+    alt: "Kathina robe offering ceremony",
+    title: { en: "Kathina robe offering", te: "కటిన చివర దాన" },
     description: {
-      en: "A quiet moment to pause, breathe, and reconnect with the present.",
-      te: "ఆగి, శ్వాసపై ధ్యాస పెట్టి, వర్తమానంతో మళ్లీ అనుసంధానమయ్యే ప్రశాంత క్షణం.",
+      en: "A glimpse of the Kathina robe offering and the generosity of our community.",
+      te: "కటిన చివర దాన కార్యక్రమం మరియు మా సమాజ ఔదార్యపు జ్ఞాపకం.",
     },
-    category: { en: "Meditation", te: "ధ్యానం" },
+    category: { en: "Ceremony", te: "కార్యక్రమం" },
     images: [
       {
-        src: "/gallery-generated/a-moment-of-stillness-1.avif",
-        alt: "Meditation and reflection",
+        src: "/gallery-generated/a-moment-of-stillness-1.jpg",
+        alt: "Kathina robe offering",
+      },
+      {
+        src: "/gallery-generated/a-moment-of-stillness-2.jpg",
+        alt: "Community at the Kathina ceremony",
       },
     ],
   },

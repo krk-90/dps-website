@@ -34,7 +34,7 @@ describe("static-link security", () => {
 
     for (const file of textFiles) {
       const content = await readFile(file, "utf8");
-      expect(content).not.toMatch(/res\.cloudinary\.com|images\.unsplash\.com|cloudinary:\/\/|CLOUDINARY_URL|api_secret/i);
+      expect(content).not.toMatch(/res\.cloudinary\.com|images\.unsplash\.com|cloudinary:\/\/|CLOUDINARY_URL|CLOUDINARY_AUTH_TOKEN_KEY|__cld_token__|api_secret|hmac=/i);
     }
   });
 
