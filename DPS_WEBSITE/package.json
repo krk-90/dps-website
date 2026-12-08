@@ -3,9 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/sync-gallery-assets.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/sync-gallery-assets.mjs",
     "build": "next build",
     "lint": "eslint",
     "type-check": "tsc --noEmit",
@@ -21,12 +19,10 @@
     "react-dom": "19.2.8"
   },
   "devDependencies": {
-    "@next/env": "^16.4.6",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "cloudinary": "^2.11.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",

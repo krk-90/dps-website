@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <main>
       <section className="home-hero">
-        <Image src="/gallery-generated/home-hero.jpg" alt={en ? "Dhamma community in meditation" : "ధ్యానంలో ఉన్న ధమ్మ సమాజం"} fill loading="eager" sizes="100vw" />
+        <Image src="/gallery/home-hero.jpg" alt={en ? "Dhamma community in meditation" : "ధ్యానంలో ఉన్న ధమ్మ సమాజం"} fill loading="eager" sizes="100vw" />
         <div className="hero-overlay" />
         <div className="hero-content"><span className="eyebrow light">{en ? "Dhammapada Philomath Society · Hyderabad" : "ధమ్మపద ఫిలోమత్ సొసైటీ · హైదరాబాద్"}</span><h1>{en ? <>Learn the Dhamma.<br />Walk with community.</> : <>ధమ్మాన్ని నేర్చుకోండి.<br />సమాజంతో నడవండి.</>}</h1><p>{en ? "A community platform for bringing wisdom, compassion and service into life through Dhammachari training." : "ధమ్మచారి శిక్షణ ద్వారా జ్ఞానం, కరుణ, సేవలను జీవితంలో ఆచరించే సమాజ వేదిక."}</p><div className="hero-actions"><Link className="button coral" href="/gallery">{en ? "Explore the gallery" : "గ్యాలరీని చూడండి"} <ArrowRight size={18} /></Link><Link className="text-link light" href="/contact">{en ? "Contact us" : "మమ్మల్ని సంప్రదించండి"}</Link></div></div>
         <div className="hero-note"><strong>2+</strong><span>{en ? "years of community-based Dhamma service" : "ఏళ్ల సమాజ ఆధారిత ధమ్మ సేవ"}</span></div>

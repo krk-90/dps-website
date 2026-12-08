@@ -14,23 +14,24 @@ describe("gallery data", () => {
 
   it("uses only local gallery asset paths", () => {
     for (const item of galleryItems) {
-      expect(item.image).toMatch(/^\/gallery-generated\/[a-z0-9-]+\.(?:jpg|avif)$/);
+      expect(item.image).toMatch(/^\/gallery\/[a-z0-9-]+\.(?:jpg|avif)$/);
 
       for (const image of item.images) {
-        expect(image.src).toMatch(/^\/gallery-generated\/[a-z0-9-]+\.(?:jpg|avif)$/);
+        expect(image.src).toMatch(/^\/gallery\/[a-z0-9-]+\.(?:jpg|avif)$/);
       }
     }
   });
 
-  it("uses the requested images and name for the stillness gallery entry", () => {
+  it("keeps only the Kathina robe offering entry and its photos", () => {
     const item = galleryItems.find((galleryItem) => galleryItem.slug === "a-moment-of-stillness");
 
+    expect(galleryItems).toHaveLength(1);
     expect(item).toBeDefined();
     expect(item?.title.te).toBe("కటిన చివర దాన");
-    expect(item?.image).toBe("/gallery-generated/a-moment-of-stillness.jpg");
+    expect(item?.image).toBe("/gallery/kathina-pooja.jpg");
     expect(item?.images.map((image) => image.src)).toEqual([
-      "/gallery-generated/a-moment-of-stillness-1.jpg",
-      "/gallery-generated/a-moment-of-stillness-2.jpg",
+      "/gallery/kathina-pooja-1.jpg",
+      "/gallery/kathina-pooja-2.jpg",
     ]);
   });
 

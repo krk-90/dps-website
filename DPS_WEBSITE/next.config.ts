@@ -4,10 +4,7 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   turbopack: { root: __dirname },
-  images: {
-    unoptimized: true,
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
-  },
+  images: { unoptimized: true },
 };
 
 export default nextConfig;
