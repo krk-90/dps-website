@@ -2,9 +2,6 @@
 
 Official website for the Dhammapada Philomath Society. The site introduces the society, its Dhamma learning and community activities, and provides ways for visitors to explore the gallery and contact DPS.
 
-**Live website:** https://dps-website-d411.onrender.com  
-**Repository:** https://github.com/krk-90/dps-website
-
 ## Features
 
 - Home page introducing the society.
